@@ -1,0 +1,140 @@
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <!-- About -->
+
+            <div class="col-lg-4">
+
+                <h3 class="footer-title">
+
+                    <i class="fas fa-code me-2"></i>
+
+                    Ajit Singh
+
+                </h3>
+
+                <p>
+
+                    Full Stack .NET Developer specializing in
+                    ASP.NET Core, Angular, SQL Server and REST APIs.
+                    Passionate about building secure, scalable and
+                    enterprise-grade web applications.
+
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h4>Quick Links</h4>
+
+                <ul>
+
+                    <li><a routerLink="/">Home</a></li>
+
+                    <li><a routerLink="/about">About</a></li>
+
+                    <li><a routerLink="/skills">Skills</a></li>
+
+                    <li><a routerLink="/projects">Projects</a></li>
+
+                    <li><a routerLink="/experience">Experience</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- More Links -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h4>Explore</h4>
+
+                <ul>
+
+                    <li><a routerLink="/educations">Education</a></li>
+
+                    <li><a routerLink="/certifications">Certificates</a></li>
+
+                    <li><a routerLink="/services">Services</a></li>
+
+                    <li><a routerLink="/contact">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+
+            <div class="col-lg-4">
+
+                <h4>Contact Info</h4>
+
+                <p>
+
+                    <i class="fas fa-envelope me-2"></i>
+
+                    saini132132&#64;gmail.com
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-phone me-2"></i>
+
+                    +91 XXXXX XXXXX
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-location-dot me-2"></i>
+
+                    Gurgaon, Haryana, India
+
+                </p>
+
+                <div class="social-icons">
+
+                    @for (social of socials(); track social.id) {
+                        <a [href]="social.url" target="_blank" rel="noopener" [title]="social.platform">
+                            <i [class]="iconFor(social.platform)"></i>
+                        </a>
+                    } @empty {
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © {{ year }} <strong>Ajit Singh</strong>. All Rights Reserved.
+
+            </p>
+
+            <p>
+
+                Designed & Developed using Angular 19 & ASP.NET Core
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>

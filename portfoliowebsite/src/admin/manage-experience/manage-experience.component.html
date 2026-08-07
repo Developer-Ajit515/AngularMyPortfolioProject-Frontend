@@ -1,0 +1,98 @@
+<div class="admin-card">
+  <h2>{{ editingId() ? 'Edit Experience' : 'Add Experience' }}</h2>
+
+  @if (error()) {
+    <div class="alert alert-danger py-2">{{ error() }}</div>
+  }
+
+  <form #form="ngForm" (ngSubmit)="save(form)" novalidate>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Company Name</label>
+        <input type="text" name="companyName" class="form-control" required
+               [(ngModel)]="model.companyName" #companyName="ngModel">
+        @if (companyName.invalid && companyName.touched) {
+          <small class="text-danger">Company name is required.</small>
+        }
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Designation</label>
+        <input type="text" name="designation" class="form-control" required
+               [(ngModel)]="model.designation" #designation="ngModel">
+        @if (designation.invalid && designation.touched) {
+          <small class="text-danger">Designation is required.</small>
+        }
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Start Date</label>
+        <input type="date" name="startDate" class="form-control" required
+               [(ngModel)]="model.startDate" #startDate="ngModel">
+        @if (startDate.invalid && startDate.touched) {
+          <small class="text-danger">Start date is required.</small>
+        }
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">End Date</label>
+        <input type="date" name="endDate" class="form-control"
+               [(ngModel)]="model.endDate">
+      </div>
+      <div class="col-12">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3"
+                  [(ngModel)]="model.description"></textarea>
+      </div>
+    </div>
+
+    <div class="mt-3 d-flex gap-2">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : (editingId() ? 'Update' : 'Add') }}
+      </button>
+      @if (editingId()) {
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="admin-card">
+  <h2>All Experience</h2>
+
+  @if (loading()) {
+    <p class="text-muted mb-0">Loading…</p>
+  } @else if (items().length === 0) {
+    <p class="text-muted mb-0">No experience yet. Add your first one above.</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Period</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>{{ item.companyName }}</td>
+              <td>{{ item.designation }}</td>
+              <td>
+                {{ item.startDate | date:'MMM yyyy' }} –
+                {{ item.endDate ? (item.endDate | date:'MMM yyyy') : 'Present' }}
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="edit(item)">
+                  <i class="fas fa-pen"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="remove(item)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

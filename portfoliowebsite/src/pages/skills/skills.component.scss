@@ -1,0 +1,123 @@
+.skills-banner{
+    background:linear-gradient(135deg,#0f172a,#2563eb);
+    color:#fff;
+    padding:100px 0;
+    text-align:center;
+}
+
+.skills-banner h1{
+    font-size:52px;
+    font-weight:700;
+}
+
+.skills-section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:40px;
+    font-weight:700;
+}
+
+.skill-item{
+    margin-bottom:30px;
+}
+
+.skill-item span:first-child{
+    font-weight:600;
+}
+
+.skill-item span:last-child{
+    float:right;
+}
+
+.progress{
+    height:10px;
+    border-radius:30px;
+    background:#dee2e6;
+    margin-top:8px;
+}
+
+.progress-bar{
+    background:#2563eb;
+    border-radius:30px;
+}
+
+.skill-card,
+.database-card,
+.tech-card,
+.tool-card{
+
+    background:#fff;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:25px;
+
+}
+
+.skill-card:hover,
+.database-card:hover,
+.tech-card:hover,
+.tool-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.skill-card i,
+.database-card i,
+.tech-card i,
+.tool-card i{
+
+    font-size:50px;
+    color:#2563eb;
+    margin-bottom:20px;
+
+}
+
+.tech-card h5{
+
+    font-weight:600;
+
+}
+
+.tool-card{
+
+    padding:20px;
+}
+
+.tool-card p{
+
+    margin-top:15px;
+    margin-bottom:0;
+    font-weight:600;
+
+}
+
+.bg-light{
+    background:#f8fafc !important;
+}
+
+@media(max-width:768px){
+
+.skills-banner h1{
+
+font-size:36px;
+
+}
+
+.section-title h2{
+
+font-size:30px;
+
+}
+
+}

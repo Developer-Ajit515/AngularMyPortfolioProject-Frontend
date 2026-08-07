@@ -1,0 +1,49 @@
+<!-- ==========================================
+                Certifications Banner
+========================================== -->
+
+<section class="cert-banner">
+    <div class="container text-center" data-aos="fade-up">
+        <h1>Certifications</h1>
+        <p class="lead">
+            Professional certifications and courses that sharpen my craft.
+        </p>
+    </div>
+</section>
+
+<!-- ==========================================
+                Certificates (from API)
+========================================== -->
+
+<section class="cert-section">
+    <div class="container">
+
+        @if (loading()) {
+            <p class="text-center text-muted">Loading certificates…</p>
+        } @else if (failed()) {
+            <p class="text-center text-danger">
+                Unable to load certificates. Please make sure the API is running.
+            </p>
+        } @else if (certificates().length === 0) {
+            <p class="text-center text-muted">No certificates added yet.</p>
+        } @else {
+            <div class="row g-4">
+                @for (cert of certificates(); track cert.id) {
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+                        <div class="cert-card">
+                            <div class="cert-badge">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h4>{{ cert.certificateName }}</h4>
+                            <p class="org"><i class="fas fa-building me-2"></i>{{ cert.organization }}</p>
+                            <span class="cert-date">
+                                Issued {{ cert.issueDate | date: 'MMMM yyyy' }}
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</section>

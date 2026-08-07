@@ -1,0 +1,347 @@
+/* ==========================================================
+                    GLOBAL
+========================================================== */
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:42px;
+    font-weight:700;
+    color:#0f172a;
+    position:relative;
+}
+
+.section-title h2::after{
+    content:'';
+    width:80px;
+    height:4px;
+    background:#2563eb;
+    display:block;
+    margin:15px auto;
+    border-radius:10px;
+}
+
+/* ==========================================================
+                    HERO
+========================================================== */
+
+.hero-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1d4ed8);
+    color:#fff;
+}
+
+.hero-section h1{
+    font-size:58px;
+    font-weight:700;
+    line-height:1.2;
+}
+
+.hero-section h1 span{
+    color:#facc15;
+}
+
+.hero-section h2{
+    color:#38bdf8;
+    margin:20px 0;
+    font-weight:600;
+}
+
+.hero-section p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-image{
+    width:420px;
+    height:420px;
+    object-fit:cover;
+    border-radius:50%;
+    border:8px solid white;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+/* ==========================================================
+                    STATS
+========================================================== */
+
+.stats-section{
+    background:#f8fafc;
+}
+
+.stats-section h2{
+    font-size:48px;
+    color:#2563eb;
+    font-weight:bold;
+}
+
+.stats-section p{
+    font-size:18px;
+    color:#64748b;
+}
+
+/* ==========================================================
+                    ABOUT
+========================================================== */
+
+.about-section{
+    background:#fff;
+}
+
+.about-section img{
+    border-radius:20px;
+}
+
+.about-section h3{
+    font-size:34px;
+    margin-bottom:20px;
+    color:#0f172a;
+}
+
+.about-section p{
+    font-size:18px;
+    line-height:1.8;
+    color:#555;
+}
+
+/* ==========================================================
+                    SKILLS
+========================================================== */
+
+.skills-section{
+    background:#f1f5f9;
+}
+
+.skill-card{
+    background:white;
+    text-align:center;
+    padding:40px 20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.35s;
+    margin-bottom:30px;
+}
+
+.skill-card:hover{
+    transform:translateY(-10px);
+}
+
+.skill-card i{
+    font-size:55px;
+    margin-bottom:20px;
+    color:#2563eb;
+}
+
+.skill-card h4{
+    font-size:22px;
+    font-weight:600;
+}
+
+/* ==========================================================
+                    PROJECTS
+========================================================== */
+
+.projects-section{
+    background:white;
+}
+
+.project-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.35s;
+    margin-bottom:30px;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+}
+
+.project-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.project-card h4{
+    margin-bottom:15px;
+    color:#0f172a;
+}
+
+.project-card p{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+/* ==========================================================
+                    WHY ME
+========================================================== */
+
+.why-section{
+    background:#f8fafc;
+}
+
+.why-card{
+    background:white;
+    border-radius:20px;
+    text-align:center;
+    padding:40px 25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.35s;
+    margin-bottom:30px;
+}
+
+.why-card:hover{
+    transform:translateY(-8px);
+}
+
+.why-card i{
+    font-size:55px;
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+.why-card h4{
+    margin-bottom:15px;
+}
+
+.why-card p{
+    color:#64748b;
+}
+
+/* ==========================================================
+                    CTA
+========================================================== */
+
+.cta-section{
+    background:linear-gradient(135deg,#1d4ed8,#2563eb);
+    color:white;
+    text-align:center;
+}
+
+.cta-section h2{
+    font-size:42px;
+    font-weight:700;
+}
+
+.cta-section p{
+    font-size:20px;
+    margin:20px 0 35px;
+}
+
+/* ==========================================================
+                    BUTTONS
+========================================================== */
+
+.btn-warning{
+    padding:12px 30px;
+    font-weight:600;
+    border-radius:40px;
+}
+
+.btn-outline-light{
+    padding:12px 30px;
+    border-radius:40px;
+}
+
+/* ==========================================================
+                    RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+.hero-section{
+text-align:center;
+padding-top:120px;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.hero-image{
+width:320px;
+height:320px;
+margin-top:50px;
+}
+
+.about-section{
+text-align:center;
+}
+
+.about-section img{
+margin-bottom:40px;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-section h1{
+font-size:42px;
+}
+
+.hero-section h2{
+font-size:28px;
+}
+
+.section-title h2{
+font-size:34px;
+}
+
+.hero-image{
+width:270px;
+height:270px;
+}
+
+.stats-section h2{
+font-size:38px;
+}
+
+.cta-section h2{
+font-size:32px;
+}
+
+}
+
+@media(max-width:576px){
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.hero-buttons .btn{
+width:100%;
+}
+
+.hero-section h1{
+font-size:34px;
+}
+
+.hero-section p{
+font-size:16px;
+}
+
+.hero-image{
+width:230px;
+height:230px;
+}
+
+}

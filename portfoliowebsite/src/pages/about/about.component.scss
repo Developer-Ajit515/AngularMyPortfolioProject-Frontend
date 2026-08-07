@@ -1,0 +1,201 @@
+.about-banner {
+
+    padding: 100px 0;
+    background: linear-gradient(135deg,#0f172a,#2563eb);
+    color: white;
+
+}
+
+.profile-img{
+
+    width:320px;
+    height:320px;
+    object-fit:cover;
+    border-radius:50%;
+    border:8px solid white;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+    transition:.4s;
+
+}
+
+.profile-img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.section-subtitle{
+
+    color:#ffc107;
+    letter-spacing:2px;
+    font-weight:600;
+
+}
+
+.about-banner h1{
+
+    font-size:50px;
+    font-weight:700;
+    margin:20px 0;
+
+}
+
+.about-banner h1 span{
+
+    color:#ffc107;
+
+}
+
+.about-buttons{
+
+    margin-top:30px;
+
+}
+
+.about-buttons .btn{
+
+    margin-right:15px;
+    border-radius:40px;
+    padding:12px 30px;
+
+}
+
+.info-section{
+
+    padding:80px 0;
+
+}
+
+.section-title{
+
+    text-align:center;
+    margin-bottom:60px;
+
+}
+
+.section-title h2{
+
+    font-size:40px;
+    font-weight:bold;
+
+}
+
+.info-list{
+
+    list-style:none;
+    padding:0;
+
+}
+
+.info-list li{
+
+    background:#fff;
+    margin-bottom:15px;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+.stats-section{
+
+    background:#f8f9fa;
+    padding:80px 0;
+
+}
+
+.stat-card{
+
+    background:white;
+    text-align:center;
+    padding:40px 20px;
+    border-radius:15px;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.stat-card h2{
+
+    font-size:45px;
+    color:#0d6efd;
+    font-weight:bold;
+
+}
+
+.why-me{
+
+    padding:90px 0;
+
+}
+
+.feature-card{
+
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:15px;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.feature-card i{
+
+    font-size:50px;
+    color:#0d6efd;
+    margin-bottom:20px;
+
+}
+
+@media(max-width:991px){
+
+.about-banner{
+
+text-align:center;
+
+}
+
+.profile-img{
+
+margin-bottom:40px;
+width:250px;
+height:250px;
+
+}
+
+.about-banner h1{
+
+font-size:38px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.about-banner h1{
+
+font-size:30px;
+
+}
+
+.section-title h2{
+
+font-size:28px;
+
+}
+
+}

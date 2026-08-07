@@ -1,0 +1,85 @@
+<div class="admin-card">
+  <h2>{{ editingId() ? 'Edit Certificate' : 'Add Certificate' }}</h2>
+
+  @if (error()) {
+    <div class="alert alert-danger py-2">{{ error() }}</div>
+  }
+
+  <form #form="ngForm" (ngSubmit)="save(form)" novalidate>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Certificate Name</label>
+        <input type="text" name="certificateName" class="form-control" required
+               [(ngModel)]="model.certificateName" #certificateName="ngModel">
+        @if (certificateName.invalid && certificateName.touched) {
+          <small class="text-danger">Certificate name is required.</small>
+        }
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Organization</label>
+        <input type="text" name="organization" class="form-control" required
+               [(ngModel)]="model.organization" #organization="ngModel">
+        @if (organization.invalid && organization.touched) {
+          <small class="text-danger">Organization is required.</small>
+        }
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Issue Date</label>
+        <input type="date" name="issueDate" class="form-control" required
+               [(ngModel)]="model.issueDate" #issueDate="ngModel">
+        @if (issueDate.invalid && issueDate.touched) {
+          <small class="text-danger">Issue date is required.</small>
+        }
+      </div>
+    </div>
+
+    <div class="mt-3 d-flex gap-2">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : (editingId() ? 'Update' : 'Add') }}
+      </button>
+      @if (editingId()) {
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+      }
+    </div>
+  </form>
+</div>
+
+<div class="admin-card">
+  <h2>All Certificates</h2>
+
+  @if (loading()) {
+    <p class="text-muted mb-0">Loading…</p>
+  } @else if (items().length === 0) {
+    <p class="text-muted mb-0">No certificates yet. Add your first one above.</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Certificate</th>
+            <th>Organization</th>
+            <th>Issue Date</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>{{ item.certificateName }}</td>
+              <td>{{ item.organization }}</td>
+              <td>{{ item.issueDate | date:'MMM yyyy' }}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="edit(item)">
+                  <i class="fas fa-pen"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="remove(item)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

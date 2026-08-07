@@ -1,0 +1,50 @@
+<!-- ==========================================
+                Education Banner
+========================================== -->
+
+<section class="education-banner">
+    <div class="container text-center" data-aos="fade-up">
+        <h1>Education</h1>
+        <p class="lead">
+            My academic background and the foundation of my technical journey.
+        </p>
+    </div>
+</section>
+
+<!-- ==========================================
+                Education List (from API)
+========================================== -->
+
+<section class="education-section">
+    <div class="container">
+
+        @if (loading()) {
+            <p class="text-center text-muted">Loading education…</p>
+        } @else if (failed()) {
+            <p class="text-center text-danger">
+                Unable to load education. Please make sure the API is running.
+            </p>
+        } @else if (educations().length === 0) {
+            <p class="text-center text-muted">No education records added yet.</p>
+        } @else {
+            <div class="row g-4 justify-content-center">
+                @for (edu of educations(); track edu.id) {
+                    <div class="col-lg-6" data-aos="fade-up">
+                        <div class="education-card">
+                            <div class="edu-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="edu-body">
+                                <span class="edu-year">{{ edu.passingYear }}</span>
+                                <h3>{{ edu.degree }}</h3>
+                                <h5>{{ edu.branch }}</h5>
+                                <p><i class="fas fa-university me-2"></i>{{ edu.college }}</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</section>

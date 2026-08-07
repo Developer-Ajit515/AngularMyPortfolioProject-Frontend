@@ -1,0 +1,51 @@
+<!-- ==========================================
+                Experience Banner
+========================================== -->
+
+<section class="experience-banner">
+    <div class="container text-center" data-aos="fade-up">
+        <h1>Work Experience</h1>
+        <p class="lead">
+            My professional journey as a Full Stack .NET Developer.
+        </p>
+    </div>
+</section>
+
+<!-- ==========================================
+                Experience Timeline (from API)
+========================================== -->
+
+<section class="experience-section">
+    <div class="container">
+
+        @if (loading()) {
+            <p class="text-center text-muted">Loading experience…</p>
+        } @else if (failed()) {
+            <p class="text-center text-danger">
+                Unable to load experience. Please make sure the API is running.
+            </p>
+        } @else if (experiences().length === 0) {
+            <p class="text-center text-muted">No experience added yet.</p>
+        } @else {
+            <div class="timeline">
+                @for (exp of experiences(); track exp.id) {
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">
+                                {{ exp.startDate | date: 'MMM yyyy' }} —
+                                {{ isPresent(exp.endDate) ? 'Present' : (exp.endDate | date: 'MMM yyyy') }}
+                            </span>
+                            <h3>{{ exp.designation }}</h3>
+                            <h5>{{ exp.companyName }}</h5>
+                            <p>{{ exp.description }}</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</section>
