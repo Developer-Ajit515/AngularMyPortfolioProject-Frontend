@@ -22,4 +22,12 @@ export class AboutComponent {
       error: () => this.about.set(null),
     });
   }
+
+  getImageUrl(path: string | null | undefined): string {
+    if (!path) return '/assets/Profile.jpg';
+
+    if (path.startsWith('http')) return path;
+
+    return `/${path.replace(/^\/+/, '')}`;
+  }
 }

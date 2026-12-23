@@ -9,10 +9,12 @@
 
             <div class="col-lg-5 text-center">
 
-                <img [src]="about()?.imageUrl || 'assets/profile.svg'"
-                     [alt]="about()?.fullName || 'Profile'"
-                     class="profile-img"
-                     onerror="this.onerror=null;this.src='assets/profile.svg'">
+                <img
+  [src]="getImageUrl(about()?.imageUrl)"
+  [alt]="about()?.fullName || 'Profile'"
+  class="profile-img"
+  onerror="this.onerror=null;this.src='/assets/Profile.jpg'"
+>
 
             </div>
 

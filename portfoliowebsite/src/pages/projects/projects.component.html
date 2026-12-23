@@ -31,9 +31,11 @@
                 @for (project of projects(); track project.id) {
                     <div class="col-lg-4 col-md-6" data-aos="zoom-in">
                         <div class="project-card">
-                            <img [src]="project.imageUrl || 'assets/project.svg'"
-                                 [alt]="project.title"
-                                 onerror="this.onerror=null;this.src='assets/project.svg'">
+                            <img
+  [src]="getImageUrl(project.imageUrl)"
+  [alt]="project.title"
+  onerror="this.onerror=null;this.src='/assets/project.svg'"
+>
                             <div class="project-body">
                                 <h3>{{ project.title }}</h3>
                                 <p>{{ project.description }}</p>

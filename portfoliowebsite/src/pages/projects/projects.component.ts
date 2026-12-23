@@ -33,4 +33,11 @@ export class ProjectsComponent {
   hasLink(url: string | null | undefined): boolean {
     return !!url && url.trim() !== '' && url.trim() !== '#';
   }
+  getImageUrl(path: string | null | undefined): string {
+  if (!path) return '/assets/project.svg';
+
+  if (path.startsWith('http')) return path;
+
+  return `/${path.replace(/^\/+/, '')}`;
+}
 }
