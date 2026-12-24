@@ -30,4 +30,12 @@ export class HomeComponent {
     this.api.getSkills().subscribe({ next: (d) => this.skills.set(d), error: () => {} });
     this.api.getProjects().subscribe({ next: (d) => this.projects.set(d), error: () => {} });
   }
+
+  onImageError(event: Event): void {
+  const img = event.target as HTMLImageElement;
+
+  if (!img.src.endsWith('/assets/AboutMe.png')) {
+    img.src = 'assets/AboutMe.png';
+  }
+}
 }
