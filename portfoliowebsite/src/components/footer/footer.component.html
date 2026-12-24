@@ -102,16 +102,34 @@
 
                 <div class="social-icons">
 
-                    @for (social of socials(); track social.id) {
-                        <a [href]="social.url" target="_blank" rel="noopener" [title]="social.platform">
-                            <i [class]="iconFor(social.platform)"></i>
-                        </a>
-                    } @empty {
-                        <a href="https://www.linkedin.com/in/ajit-singh-62836b158/" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/Developer-Ajit515/AngularMyPortfolioProject-Frontend" title="GitHub"><i class="fab fa-github"></i></a>
-                    }
+    @for (social of socials(); track social.id) {
+        <a [href]="social.url"
+           target="_blank"
+           rel="noopener noreferrer"
+           [title]="social.platform">
+            <i [class]="iconFor(social.platform)"></i>
+        </a>
+    } @empty {
 
-                </div>
+        <!-- Your LinkedIn -->
+        <a href="https://www.linkedin.com/in/ajit-singh-62836b158/"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+
+        <!-- Your GitHub Repository -->
+        <a href="https://github.com/Developer-Ajit515/AngularMyPortfolioProject-Frontend"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+
+    }
+
+</div>
 
             </div>
 
